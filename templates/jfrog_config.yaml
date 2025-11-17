@@ -1,0 +1,5 @@
+# jfrog制品库连接信息
+pjb: "http://172.17.201.59:8082/artifactory"
+#user: "cicd_kd"
+#password: "cicd_2023qwe"
+

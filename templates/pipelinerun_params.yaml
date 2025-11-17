@@ -1,0 +1,45 @@
+# 苍穹
+cosmic:
+    emePatch:
+         rebuild:
+             buildImage:
+             - patchVersion # 补丁版本号
+             - IMAGE #镜像名称
+    # mvn
+    mvn:
+    - runId              #pipeline运行Id
+    - taskId              #pipeline任务ID
+    - invokeType          #调用类型，默认值devopsPi
+    - codeSourceUrl      #源码地址
+    - unittestSourceUrl   #单元测试源码地址
+    - phone               #手机号
+    - packageType         #打包类型
+    - includeUnittest     #是否包含单元测试
+    - unittestpackageType #单元测试打包类型
+    - includeDemo         #是否包含预置数据
+    - webappScope         #web打包参数
+    - buildTime           #构建时间
+    - triggerName         #触发人姓名
+    - uploadPath         #上传路径
+    - artifactoryUrl      #制品地址
+    - currentDayLogUrl    #当前日志地址
+    - buildImageVersion   #构建镜像版本
+    - scriptUrl           #脚本路径
+    - scriptBranch       #脚本分支
+    - cloudName           #云名称
+    - appName             #应用名称
+    - sql_build_version   #SQL版本
+    - branch              #分支名称
+    - scmUrl             #源码地址
+    - buildNum            #构建编号
+    - jfrogKey           #jfrog制品编号
+    - updateProcessUrl    #更新过程信息API接口地址
+    - updateResultUrl     #更新结果信息API接口地址
+    - updateArtifactsUrl  #更新制品信息API接口地址
+    - buildType           #构建类型
+    - productNum         #产品编码
+    - dlType              #下载类型
+    - dependcyFeatureName #依赖feature名称
+    - mvnEnv              #mvn profile环境变量
+    - isStartCspScan     #是否开启CSP扫描
+    - isTestEnv           #是否测试环境

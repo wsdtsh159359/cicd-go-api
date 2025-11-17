@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cicd-go-api-test
+  namespace: cicd-test
+  name: cicd-go-api-test
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: cicd-go-api-test
+  minReadySeconds: 15
+  template:
+    metadata:
+      name: cicd-go-api-pod
+      labels:
+        app: cicd-go-api-test
+    spec:
+      containers:
+        - name: cicd-go-api
+          image: __IMAGE__
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8088
+              name: http
+      nodeSelector:
+        use: build
+      volumes:
+        - name: timezone
+          hostPath:
+            path: /usr/share/zoneinfo
+  replicas: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cicd-go-api-test
+  namespace: cicd-test
+  name: cicd-go-api-svc
+spec:
+  selector:
+    app: cicd-go-api-test
+  type: NodePort
+  ports:
+    - nodePort: 30088
+      targetPort: 8088
+      port: 8088
+      name: http

@@ -1,0 +1,50 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "go api接口文档",
+        "title": "CICD-GO-API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "高伟(47205)",
+            "url": "http://www.swagger.io/support",
+            "email": "gao_wei@kingdee.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0"
+    },
+    "host": "127.0.0.1:8088",
+    "paths": {
+        "/api/emePatchRebuildImage/:patchVersion": {
+            "get": {
+                "description": "紧急补丁重构镜像",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "summary": "紧急补丁重构镜像",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "当前补丁版本",
+                        "name": "patchVersion",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
